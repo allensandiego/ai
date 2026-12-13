@@ -1,0 +1,60 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "lsp": true,
+  "formatter": true,
+  "experimental": {
+    "disable_paste_summary": true,
+  },
+  "permission": {
+    "external_directory": {
+      "/tmp/**": "allow",
+      "/home/allen/.m2/**": "allow"
+    },
+    "edit": {
+      "/home/allen/.m2/**": "deny"
+    }
+  },
+  "provider": {
+    "lmstudio": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LM Studio (Local)",
+      "options": {
+        "baseURL": "http://amd.lan:1234/v1"
+      },
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "Qwen4 35B A3B",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "audio",
+              "video"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "input": 196608,
+            "output": 65536
+          }
+        },
+        "qwen/qwen3.8-27b": {
+          "name": "Qwen 3.8 27B",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "audio",
+              "video"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "input": 196608,
+            "output": 65536
+          }
+        }
+      }
+    }
+  }
+}
