@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+  <body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <main class="container-fluid px-4 pb-5 flex-grow-1">
+
+      <div th:if="${admin and !candidate}" class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h1 class="h4 card-title">Administrator dashboard</h1>
+              <p class="text-body-secondary">
+                You are signed in with the administrator role. Administrative access does not grant access to
+                candidate-owned profiles, addresses, work history, or applications.
+              </p>
+              <a class="btn btn-outline-primary" th:href="@{/jobs}">Browse published jobs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div th:if="${candidate}" class="row g-4">
+        <div class="col-12">
+          <h1 class="h3 mb-1">Welcome back<span th:if="${profile != null and profile.preferredName != null}" th:text="', ' + ${profile.preferredName}"></span><span th:unless="${profile != null and profile.preferredName != null}" th:text="${#authentication.name}"></span></h1>
+          <p class="text-body-secondary" th:if="${experienceSummary != null}" th:text="'Total experience: ' + ${experienceSummary}"></p>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column gap-2">
+              <h2 class="h6 card-title">Job search</h2>
+              <p class="text-body-secondary small mb-2">Browse and filter published job opportunities.</p>
+              <a class="btn btn-sm btn-primary align-self-start" th:href="@{/jobs}">Find jobs</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column gap-2">
+              <h2 class="h6 card-title">Profile management</h2>
+              <p class="text-body-secondary small mb-2">Keep your professional profile, work history, and addresses up to date.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/profile}">Profile</a>
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/profile/work-history}">Work history</a>
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/profile/addresses}">Addresses</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column gap-2">
+              <h2 class="h6 card-title">Applications</h2>
+              <p class="text-body-secondary small mb-2">Track the jobs you have applied to and your submission dates.</p>
+              <a class="btn btn-sm btn-outline-primary align-self-start" th:href="@{/applications}">My applications</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12" th:if="${profile == null}">
+          <div class="alert alert-warning mb-0" role="alert">
+            Your candidate profile is incomplete.
+            <a th:href="@{/profile}">Create your profile</a> to start applying to jobs.
+          </div>
+        </div>
+
+        <div class="col-12" th:if="${profile != null}">
+          <div class="card">
+            <div class="card-header fw-semibold">Recent applications</div>
+            <div th:if="${#lists.isEmpty(recentApplications)}" class="card-body text-body-secondary">
+              You have not submitted any applications yet. <a th:href="@{/jobs}">Browse jobs</a> to get started.
+            </div>
+            <div class="table-responsive" th:unless="${#lists.isEmpty(recentApplications)}">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Job</th>
+                    <th>Employer</th>
+                    <th>Submitted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr th:each="app : ${recentApplications}">
+                    <td th:text="${app.job.title}"></td>
+                    <td th:text="${app.job.employerProfile.displayName}"></td>
+                    <td th:text="${#temporals.format(app.submittedAt, 'MMM d, yyyy')}"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

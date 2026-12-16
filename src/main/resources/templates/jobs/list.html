@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Jobs')}"></head>
+  <body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <main class="container-fluid px-4 pb-5 flex-grow-1">
+      <h1 class="h3 mb-4">Published jobs</h1>
+
+      <form class="card p-3 mb-4" method="get" th:action="@{/jobs}">
+        <div class="row g-2 align-items-end">
+          <div class="col-12 col-md-4">
+            <label class="form-label small text-body-secondary" for="keyword">Keyword</label>
+            <input class="form-control" id="keyword" name="keyword" type="text" th:value="${keyword}" placeholder="Title or keyword" />
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label small text-body-secondary" for="location">Location</label>
+            <input class="form-control" id="location" name="location" type="text" th:value="${location}" placeholder="e.g. Cebu, Remote" />
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label small text-body-secondary" for="employmentType">Employment type</label>
+            <select class="form-select" id="employmentType" name="employmentType">
+              <option value="">All types</option>
+              <option th:each="type : ${employmentTypes}" th:value="${type}" th:text="${#strings.replace(type.name(), '_', ' ')}"
+                      th:selected="${employmentType != null and employmentType == type.name()}"></option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2 d-flex gap-2">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+            <a class="btn btn-outline-secondary" th:href="@{/jobs}">Clear</a>
+          </div>
+        </div>
+      </form>
+
+      <div th:if="${#lists.isEmpty(jobs)}" class="card p-4 text-center text-body-secondary">
+        No published jobs match your filters. Try a different keyword, location, or employment type.
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-lg-6" th:each="job : ${jobs}">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <h2 class="h5 mb-0"><a class="text-decoration-none" th:href="@{/jobs/{id}(id=${job.id})}" th:text="${job.title}">Job title</a></h2>
+                <span class="badge text-bg-secondary" th:text="${#strings.replace(job.employmentType.name(), '_', ' ')}">FULL TIME</span>
+              </div>
+              <div class="text-body-secondary small">
+                <a class="text-decoration-none" th:href="@{/employers/{id}(id=${job.employerProfile.id})}" th:text="${job.employerProfile.displayName}">Employer</a>
+                <span class="mx-1">&middot;</span>
+                <span th:text="${job.location}">Location</span>
+              </div>
+              <p class="text-body-secondary small mb-0" th:if="${job.publishedAt != null}"
+                 th:text="'Published ' + ${#temporals.format(job.publishedAt, 'MMM d, yyyy')}">Published date</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

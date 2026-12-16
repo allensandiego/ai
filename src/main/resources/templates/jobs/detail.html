@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:replace="~{fragments/layout :: head(${job.title})}"></head>
+  <body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <main class="container-fluid px-4 pb-5 flex-grow-1">
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h1 class="h3" th:text="${job.title}">Job title</h1>
+              <p class="text-body-secondary mb-3">
+                <a class="text-decoration-none" th:href="@{/employers/{id}(id=${job.employerProfile.id})}" th:text="${job.employerProfile.displayName}">Employer</a>
+                <span class="mx-1">&middot;</span>
+                <span th:text="${job.location}">Location</span>
+                <span class="mx-1">&middot;</span>
+                <span class="badge text-bg-secondary" th:text="${#strings.replace(job.employmentType.name(), '_', ' ')}">TYPE</span>
+                <span class="mx-1" th:if="${job.publishedAt != null}">&middot;</span>
+                <span class="small" th:if="${job.publishedAt != null}" th:text="'Published ' + ${#temporals.format(job.publishedAt, 'MMM d, yyyy')}">date</span>
+              </p>
+              <div style="white-space: pre-line" th:text="${job.description}">Description</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body d-flex flex-wrap align-items-center gap-3">
+              <div sec:authorize="!isAuthenticated()" class="text-body-secondary">
+                <a th:href="@{/authentication/login}">Sign in</a> as a candidate to apply for this job.
+              </div>
+              <div sec:authorize="hasRole('CANDIDATE')" th:if="${alreadyApplied}" class="alert alert-info mb-0 w-100" role="alert">
+                You have already applied to this job.
+                <a th:href="@{/applications}">View your applications</a>
+              </div>
+              <a sec:authorize="hasRole('CANDIDATE')" th:unless="${alreadyApplied}" class="btn btn-primary"
+                 th:href="@{/jobs/{id}/apply(id=${job.id})}">Apply now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="card">
+            <div class="card-header fw-semibold" th:text="${job.employerProfile.displayName}">Employer</div>
+            <div class="card-body d-flex flex-column gap-2 small">
+              <div th:if="${job.employerProfile.companyName != null}">
+                <span class="text-body-secondary">Legal name:</span>
+                <span th:text="${job.employerProfile.companyName}"></span>
+              </div>
+              <div th:if="${job.employerProfile.industry != null}">
+                <span class="text-body-secondary">Industry:</span>
+                <span th:text="${job.employerProfile.industry}"></span>
+              </div>
+              <div th:if="${job.employerProfile.companySize != null}">
+                <span class="text-body-secondary">Company size:</span>
+                <span th:text="${job.employerProfile.companySize}"></span>
+              </div>
+              <div th:if="${job.employerProfile.organizationType != null}">
+                <span class="text-body-secondary">Organization type:</span>
+                <span th:text="${#strings.replace(job.employerProfile.organizationType.name(), '_', ' ')}"></span>
+              </div>
+              <div th:if="${job.employerProfile.websiteUrl != null}">
+                <a th:href="${job.employerProfile.websiteUrl}" target="_blank" rel="noopener" th:text="${job.employerProfile.websiteUrl}">website</a>
+              </div>
+              <p class="mb-0 text-body-secondary" th:if="${job.employerProfile.companyDescription != null}"
+                 th:text="${job.employerProfile.companyDescription}"></p>
+              <a class="stretched-link-none btn btn-sm btn-outline-secondary align-self-start"
+                 th:href="@{/employers/{id}(id=${job.employerProfile.id})}">View employer profile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

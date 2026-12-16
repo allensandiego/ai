@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Work Experience')}"></head>
+  <body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <main class="container pb-5 flex-grow-1" style="max-width: 44rem">
+      <h1 class="h3 mb-4" th:text="${form.id == null ? 'Add work experience' : 'Edit work experience'}">Work experience</h1>
+
+      <div class="card">
+        <div class="card-body p-4">
+          <form method="post" th:action="@{/profile/work-history}" th:object="${form}" class="row g-3">
+            <div th:if="${#fields.hasErrors('*')}" class="col-12 alert alert-danger" role="alert">
+              <ul class="mb-0">
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err}">error</li>
+              </ul>
+            </div>
+
+            <input type="hidden" th:field="*{id}" />
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="employerName">Employer *</label>
+              <input class="form-control" id="employerName" th:field="*{employerName}" type="text" required />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('employerName')}" th:errors="*{employerName}"></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="jobTitle">Job title *</label>
+              <input class="form-control" id="jobTitle" th:field="*{jobTitle}" type="text" required />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('jobTitle')}" th:errors="*{jobTitle}"></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="startDate">Start date *</label>
+              <input class="form-control" id="startDate" th:field="*{startDate}" type="date" required />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="endDate">End date (leave blank if current)</label>
+              <input class="form-control" id="endDate" th:field="*{endDate}" type="date" />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="description">Description</label>
+              <textarea class="form-control" id="description" th:field="*{description}" rows="4"
+                        placeholder="Responsibilities and accomplishments"></textarea>
+            </div>
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-primary" type="submit">Save</button>
+              <a class="btn btn-outline-secondary" th:href="@{/profile/work-history}">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

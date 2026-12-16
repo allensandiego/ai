@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Addresses')}"></head>
+  <body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <main class="container-fluid px-4 pb-5 flex-grow-1">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="h3 mb-0">My addresses</h1>
+        <div class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-secondary" th:href="@{/profile}">Back to profile</a>
+          <a class="btn btn-sm btn-primary" th:href="@{/profile/addresses/new}">Add address</a>
+        </div>
+      </div>
+
+      <div th:if="${param.saved != null}" class="alert alert-success" role="alert">Address saved.</div>
+      <div th:if="${param.deleted != null}" class="alert alert-success" role="alert">Address removed.</div>
+
+      <div th:if="${#lists.isEmpty(addresses)}" class="card p-4 text-center text-body-secondary">
+        No addresses yet. Add a home or mailing address to your private profile.
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-xl-4" th:each="address : ${addresses}">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="badge text-bg-secondary" th:text="${address.addressType.name()}">HOME</span>
+                <span th:if="${address.primaryAddress}" class="badge text-bg-primary">Primary</span>
+              </div>
+              <p class="fw-semibold mb-0" th:if="${address.label != null}" th:text="${address.label}">Label</p>
+              <address class="mb-0 small text-body-secondary">
+                <span th:text="${address.addressLine1}"></span><br />
+                <span th:if="${address.addressLine2 != null}" th:text="${address.addressLine2}"></span><br />
+                <span th:text="${address.locality}"></span><span th:if="${address.administrativeArea != null}">, </span><span th:if="${address.administrativeArea != null}" th:text="${address.administrativeArea}"></span><br />
+                <span th:if="${address.postalCode != null}" th:text="${address.postalCode} + ' · '"></span><span th:text="${address.countryCode}"></span>
+              </address>
+              <div class="mt-auto d-flex gap-2">
+                <a class="btn btn-sm btn-outline-secondary" th:href="@{/profile/addresses/{id}/edit(id=${address.id})}">Edit</a>
+                <form method="post" th:action="@{/profile/addresses/{id}/delete(id=${address.id})}">
+                  <button class="btn btn-sm btn-outline-danger" type="submit"
+                          onclick="return confirm('Remove this address?')">Delete</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-body-secondary small mt-3">Addresses are private profile data and are never shown on public job pages.</p>
+    </main>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

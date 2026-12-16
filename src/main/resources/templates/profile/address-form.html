@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Address')}"></head>
+  <body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <main class="container pb-5 flex-grow-1" style="max-width: 44rem">
+      <h1 class="h3 mb-4" th:text="${form.id == null ? 'Add address' : 'Edit address'}">Address</h1>
+
+      <div class="card">
+        <div class="card-body p-4">
+          <form method="post" th:action="@{/profile/addresses}" th:object="${form}" class="row g-3">
+            <div th:if="${#fields.hasErrors('*')}" class="col-12 alert alert-danger" role="alert">
+              <ul class="mb-0">
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err}">error</li>
+              </ul>
+            </div>
+
+            <input type="hidden" th:field="*{id}" />
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="addressType">Address type *</label>
+              <select class="form-select" id="addressType" th:field="*{addressType}" required>
+                <option value="">Select type</option>
+                <option value="HOME">Home</option>
+                <option value="MAILING">Mailing</option>
+              </select>
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('addressType')}" th:errors="*{addressType}"></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="label">Label</label>
+              <input class="form-control" id="label" th:field="*{label}" type="text" placeholder="e.g. Home, PO Box" />
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="addressLine1">Address line 1 *</label>
+              <input class="form-control" id="addressLine1" th:field="*{addressLine1}" type="text" required />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('addressLine1')}" th:errors="*{addressLine1}"></div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="addressLine2">Address line 2</label>
+              <input class="form-control" id="addressLine2" th:field="*{addressLine2}" type="text" />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="locality">Locality (city / municipality) *</label>
+              <input class="form-control" id="locality" th:field="*{locality}" type="text" required />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('locality')}" th:errors="*{locality}"></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="administrativeArea">Administrative area (province / state)</label>
+              <input class="form-control" id="administrativeArea" th:field="*{administrativeArea}" type="text" />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="postalCode">Postal code</label>
+              <input class="form-control" id="postalCode" th:field="*{postalCode}" type="text" />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="countryCode">Country code (ISO 3166-1 alpha-2) *</label>
+              <input class="form-control" id="countryCode" th:field="*{countryCode}" type="text" maxlength="2"
+                     placeholder="PH" required />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('countryCode')}" th:errors="*{countryCode}"></div>
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" id="primaryAddress" th:field="*{primaryAddress}" type="checkbox" />
+                <label class="form-check-label" for="primaryAddress">Mark as primary address</label>
+              </div>
+            </div>
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-primary" type="submit">Save address</button>
+              <a class="btn btn-outline-secondary" th:href="@{/profile/addresses}">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

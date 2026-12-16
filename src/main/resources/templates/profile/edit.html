@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('My Profile')}"></head>
+  <body class="bg-body-tertiary min-vh-100 d-flex flex-column">
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <main class="container pb-5 flex-grow-1" style="max-width: 60rem">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="h3 mb-0">My profile</h1>
+        <div class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-secondary" th:href="@{/profile/work-history}">Work history</a>
+          <a class="btn btn-sm btn-outline-secondary" th:href="@{/profile/addresses}">Addresses</a>
+        </div>
+      </div>
+
+      <div th:if="${param.saved != null}" class="alert alert-success" role="alert">Your profile has been saved.</div>
+      <div th:if="${param.required != null}" class="alert alert-warning" role="alert">
+        Create your candidate profile to manage work history, addresses, and job applications.
+      </div>
+      <div th:if="${message != null}" class="alert alert-info" role="alert" th:text="${message}"></div>
+
+      <div class="card">
+        <div class="card-body p-4">
+          <form method="post" th:action="@{/profile}" th:object="${form}" class="row g-3">
+            <div th:if="${#fields.hasErrors('*')}" class="col-12 alert alert-danger" role="alert">
+              <ul class="mb-0">
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err}">error</li>
+              </ul>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="firstName">First name *</label>
+              <input class="form-control" id="firstName" th:field="*{firstName}" type="text" required />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="middleName">Middle name</label>
+              <input class="form-control" id="middleName" th:field="*{middleName}" type="text" />
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="lastName">Last name *</label>
+              <input class="form-control" id="lastName" th:field="*{lastName}" type="text" required />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="preferredName">Preferred name</label>
+              <input class="form-control" id="preferredName" th:field="*{preferredName}" type="text" />
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="contactEmail">Contact email *</label>
+              <input class="form-control" id="contactEmail" th:field="*{contactEmail}" type="email" required />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('contactEmail')}" th:errors="*{contactEmail}"></div>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="phoneNumber">Phone number</label>
+              <input class="form-control" id="phoneNumber" th:field="*{phoneNumber}" type="text" placeholder="+63 9xx xxx xxxx" />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="professionalHeadline">Professional headline</label>
+              <input class="form-control" id="professionalHeadline" th:field="*{professionalHeadline}" type="text"
+                     placeholder="e.g. Backend engineer focused on payments" />
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="professionalSummary">Professional summary</label>
+              <textarea class="form-control" id="professionalSummary" th:field="*{professionalSummary}" rows="4"></textarea>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="linkedinUrl">LinkedIn URL</label>
+              <input class="form-control" id="linkedinUrl" th:field="*{linkedinUrl}" type="text" placeholder="https://www.linkedin.com/in/..." />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('linkedinUrl')}" th:errors="*{linkedinUrl}"></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="portfolioUrl">Portfolio URL</label>
+              <input class="form-control" id="portfolioUrl" th:field="*{portfolioUrl}" type="text" placeholder="https://..." />
+              <div class="text-danger small mt-1" th:if="${#fields.hasErrors('portfolioUrl')}" th:errors="*{portfolioUrl}"></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="desiredEmploymentType">Desired employment type</label>
+              <select class="form-select" id="desiredEmploymentType" th:field="*{desiredEmploymentType}">
+                <option value="">No preference</option>
+                <option th:each="type : ${employmentTypes}" th:value="${type.name()}"
+                        th:text="${#strings.replace(type.name(), '_', ' ')}"></option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="preferredWorkplaceType">Preferred workplace type</label>
+              <select class="form-select" id="preferredWorkplaceType" th:field="*{preferredWorkplaceType}">
+                <option value="">No preference</option>
+                <option th:each="type : ${workplaceTypes}" th:value="${type.name()}"
+                        th:text="${#strings.replace(type.name(), '_', ' ')}"></option>
+              </select>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary" type="submit">Save profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <p class="text-body-secondary small mt-3">Your contact details and addresses are private and never shown on public job pages.</p>
+    </main>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

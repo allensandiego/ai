@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head th:fragment="head(title)">
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <title th:text="${title} + ' | JobBoard'">JobBoard</title>
+    <link rel="stylesheet" th:href="@{/vendors/simplebar/css/simplebar.css}" />
+    <link rel="stylesheet" th:href="@{/css/vendors/simplebar.css}" />
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
+  </head>
+  <body>
+    <header th:fragment="navbar" class="header header-light p-0 mb-4">
+      <div class="container-fluid border-bottom px-4 py-2 d-flex flex-wrap align-items-center gap-3">
+        <a class="navbar-brand fw-semibold fs-5 text-decoration-none me-2" th:href="@{/jobs}">JobBoard</a>
+        <nav class="nav nav-fill flex-grow-1">
+          <a class="nav-link" th:href="@{/jobs}">Browse Jobs</a>
+          <a sec:authorize="isAuthenticated()" class="nav-link" th:href="@{/dashboard}">Dashboard</a>
+          <a sec:authorize="hasRole('CANDIDATE')" class="nav-link" th:href="@{/applications}">My Applications</a>
+          <a sec:authorize="hasRole('CANDIDATE')" class="nav-link" th:href="@{/profile}">My Profile</a>
+        </nav>
+        <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-2">
+          <span class="text-body-secondary small" sec:authentication="name">user</span>
+          <form th:action="@{/authentication/logout}" method="post" class="d-inline">
+            <button class="btn btn-sm btn-outline-secondary" type="submit">Sign out</button>
+          </form>
+        </div>
+        <div sec:authorize="!isAuthenticated()" class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-primary" th:href="@{/authentication/login}">Sign in</a>
+          <a class="btn btn-sm btn-primary" th:href="@{/authentication/register}">Create account</a>
+        </div>
+      </div>
+    </header>
+
+    <th:block th:fragment="scripts">
+      <script th:src="@{/vendors/@coreui/coreui/js/coreui.bundle.min.js}"></script>
+      <script th:src="@{/vendors/simplebar/js/simplebar.min.js}"></script>
+    </th:block>
+  </body>
+</html>
